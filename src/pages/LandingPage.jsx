@@ -447,191 +447,83 @@ export default function LandingPage() {
       </section>
 
       {/* FEATURES */}
-      <section
-        id="features"
-        style={{ padding: "80px 24px", background: "#F9FAFB" }}
-      >
-        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: 64 }}>
-            <h2
-              style={{
-                fontFamily: "'Syne', sans-serif",
-                fontSize: "clamp(1.8rem,4vw,2.5rem)",
-                fontWeight: 800,
-                color: "#0F172A",
-              }}
-            >
-              Powerful Features for Modern Learning
-            </h2>
-          </div>
+     <section id="features" className="py-20 px-6 bg-gray-50">
+  <div className="max-w-6xl mx-auto">
+    <div className="text-center mb-16">
+      <h2 className="font-syne text-4xl md:text-5xl font-extrabold text-gray-900">
+        Powerful Features for Modern Learning
+      </h2>
+    </div>
 
-          <div style={{ position: "relative" }}>
-            {/* SLIDER CONTAINER */}
+    <div className="relative">
+      {/* Slider Container */}
+      <div className="overflow-hidden">
+        <div
+          className="flex gap-6 transition-transform duration-500"
+          style={{ transform: `translateX(-${current * 100}%)` }}
+        >
+          {features.map((feature, i) => (
             <div
-              style={{
-                overflow: "hidden",
-                maxWidth: 1000,
-                margin: "0 auto",
-              }}
+              key={i}
+              className="flex-shrink-0 w-full sm:w-1/2  bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden"
             >
-              <div
-                style={{
-                  display: "flex",
-                  gap: 24,
-                  transition: "transform 0.5s ease",
-                  transform: `translateX(-${current * 50}%)`,
-                }}
-              >
-                {features.map((feature) => (
-                  <div
-                    key={feature.num}
-                    style={{
-                      flex: "0 0 48%",
-                      background: "white",
-                      borderRadius: 20,
-                      overflow: "hidden",
-                      boxShadow: "0 4px 24px rgba(0,0,0,0.06)",
-                      border: "1px solid #E2E8F0",
-                    }}
-                  >
-                    {/* Image */}
-                    <div style={{ height: 200, overflow: "hidden" }}>
-                      <img
-                        src={feature.img}
-                        alt={feature.title}
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                        }}
-                      />
+              <div className="h-48 overflow-hidden">
+                <img
+                  src={feature.img}
+                  alt={feature.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="font-syne font-extrabold text-lg mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-500 text-sm mb-4">{feature.desc}</p>
+                <div className="flex flex-col gap-2">
+                  {feature.bullets.map((b, j) => (
+                    <div key={j} className="flex items-center gap-2">
+                      <CheckCircle size={14} className="text-indigo-600" />
+                      <span className="text-sm">{b}</span>
                     </div>
-
-                    {/* Content */}
-                    <div style={{ padding: 24 }}>
-                      <h3
-                        style={{
-                          fontFamily: "'Syne', sans-serif",
-                          fontWeight: 800,
-                          fontSize: 18,
-                          marginBottom: 10,
-                        }}
-                      >
-                        {feature.title}
-                      </h3>
-
-                      <p
-                        style={{
-                          fontSize: 14,
-                          color: "#64748B",
-                          marginBottom: 16,
-                        }}
-                      >
-                        {feature.desc}
-                      </p>
-
-                      <div
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: 8,
-                        }}
-                      >
-                        {feature.bullets.map((b, i) => (
-                          <div
-                            key={i}
-                            style={{
-                              display: "flex",
-                              gap: 8,
-                              alignItems: "center",
-                            }}
-                          >
-                            <CheckCircle
-                              size={14}
-                              className="text-indigo-600"
-                            />
-                            <span style={{ fontSize: 13 }}>{b}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
-
-            {/* ARROWS */}
-            <button
-              onClick={prev}
-              disabled={current === 0}
-              style={{
-                position: "absolute",
-                top: "50%",
-                left: 0,
-                transform: "translateY(-50%)",
-                background: "white",
-                borderRadius: "50%",
-                width: 40,
-                height: 40,
-                border: "1px solid #E2E8F0",
-                cursor: "pointer",
-                opacity: current === 0 ? 0.4 : 1,
-              }}
-            >
-              <span className="flex justify-center align-middle ">
-                <ArrowLeft />
-              </span>
-            </button>
-
-            <button
-              onClick={next}
-              disabled={current >= features.length - 2}
-              style={{
-                position: "absolute",
-                top: "50%",
-                right: 0,
-                transform: "translateY(-50%)",
-                background: "white",
-                borderRadius: "50%",
-                width: 40,
-                height: 40,
-                border: "1px solid #E2E8F0",
-                cursor: "pointer",
-                opacity: current >= features.length - 2 ? 0.4 : 1,
-              }}
-            >
-              <span className="flex justify-center align-middle ">
-                <ArrowRight />
-              </span>
-            </button>
-
-            {/* DOT INDICATORS */}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                marginTop: 24,
-                gap: 8,
-              }}
-            >
-              {Array.from({ length: features.length - 1 }).map((_, i) => (
-                <div
-                  key={i}
-                  onClick={() => setCurrent(i)}
-                  style={{
-                    width: current === i ? 24 : 8,
-                    height: 8,
-                    borderRadius: 100,
-                    background: current === i ? "#4F46E5" : "#CBD5E1",
-                    transition: "all 0.3s ease",
-                    cursor: "pointer",
-                  }}
-                />
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
+      </div>
+
+      {/* Arrows */}
+      <button
+        onClick={prev}
+        disabled={current === 0}
+        className="hidden md:flex absolute top-1/2 left-0 -translate-y-1/2 bg-white rounded-full w-10 h-10 border border-gray-200 items-center justify-center text-gray-700 disabled:opacity-40"
+      >
+        <ArrowLeft />
+      </button>
+      <button
+        onClick={next}
+        disabled={current >= features.length - 1}
+        className="hidden md:flex absolute top-1/2 right-0 -translate-y-1/2 bg-white rounded-full w-10 h-10 border border-gray-200 items-center justify-center text-gray-700 disabled:opacity-40"
+      >
+        <ArrowRight />
+      </button>
+
+      {/* Dots */}
+      <div className="flex justify-center mt-6 gap-2">
+        {features.map((_, i) => (
+          <div
+            key={i}
+            onClick={() => setCurrent(i)}
+            className={`w-2 h-2 rounded-full cursor-pointer ${
+              current === i ? "bg-indigo-600 w-6" : "bg-gray-300"
+            } transition-all`}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* Reveiws */}
      <section id="reviews" className="py-24 px-6 bg-gray-50">
