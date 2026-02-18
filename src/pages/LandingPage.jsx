@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import {
-  Facebook,
+    Facebook,
   Twitter,
   Linkedin,
   Instagram,
+
   BookOpen,
   Users,
   CreditCard,
@@ -11,13 +12,13 @@ import {
   Play,
   CheckCircle,
   ArrowRight,
-  Menu,
-  X,
+
   Star,
   ChevronRight,
   ChevronLeft,
   ArrowLeft,
 } from "lucide-react";
+import { Navigate } from "react-router-dom";
 
 export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -332,7 +333,9 @@ export default function LandingPage() {
             </a>
           </div>
 
-          <button className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-all duration-200 shadow-sm">
+          <button
+
+           className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-all duration-200 shadow-sm">
             Get Started
           </button>
         </div>
@@ -382,7 +385,11 @@ export default function LandingPage() {
               </p>
 
               <div className="flex flex-wrap gap-4 mb-10">
-                <button className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-all duration-200 shadow-sm">
+                <button 
+                onClick={() => {
+                  window.location.href = "/signup";
+                }}
+                className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-all duration-200 shadow-sm">
                   Get Started for Free
                 </button>
 
